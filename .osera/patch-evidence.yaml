@@ -1,7 +1,7 @@
 # Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.19.4.1-osera-00024
+release: 2.19.4.1-osera-00025
 baseline: v2.19.4+patch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -216,12 +216,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.dataformat:jackson-dataformat-cbor
-    note: New in this release; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00024 (backpatch-jackson-dataformats-binary@1ce6aba..2774258).
+    note: Carried from 2.19.4.1-backpatch-00024; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00024 (backpatch-jackson-dataformats-binary@1ce6aba..2774258).
+  - cve: CVE-2026-68496
+    upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/commit/8bbcac61fe35aedc71ae681915c99312f324eb65
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68496
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-dataformats-binary/commit/1e93a0e
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.dataformat:jackson-dataformat-smile
+    note: New in this release; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00025 (backpatch-jackson-dataformats-binary@1e93a0e).
 tests:
-  commit: b823bc562aa009f2383dfdba60c9548f17739756
+  commit: c0d30010c92fda17fa51d83d597456c242ceaf67
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-dataformat-cbor-2.19.4.1-osera-00024-tests.zip
-  report_sha256: a78f577f58f79cc27b0b0fd280b465d922c6f6d81f8270a6230c703dc403bda5
+  report: jackson-dataformat-smile-2.19.4.1-osera-00025-tests.zip
+  report_sha256: 50e16391aaeaacabede2e066734adfc89bc469edf6c31de80fde297d36f75820
   result: pass
-  note: this release changes nothing in this repository, nothing ran here; its test provenance is jackson-2.19 2.19.4.1-osera-00024 in finos-osera-forks/patch-jackson-bom at v2.19.4.1-osera-00024, whose .osera/patch-evidence.yaml records the tests that ran
+  note: this release changes nothing in this repository, nothing ran here; its test provenance is jackson-2.19 2.19.4.1-osera-00025 in finos-osera-forks/patch-jackson-bom at v2.19.4.1-osera-00025, whose .osera/patch-evidence.yaml records the tests that ran
